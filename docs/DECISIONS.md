@@ -1,0 +1,6 @@
+- Platform: Android only, Flutter
+- Backend: Firebase (Auth, Firestore, Cloud Messaging)
+- State management: Riverpod
+- Offline: quiz cached on phone at join; answers saved locally; synced on reconnect; server re-scores
+- Teacher "download quiz": teacher device caches the quiz so a session can be started smoothly
+- Workflow: small steps, plan first, I approve before any code is written
