@@ -35,4 +35,20 @@ abstract final class AppColors {
   static const Color student = Color(0xFF00897B);
   static const Color liveActive = Color(0xFF2E7D32);
   static const Color liveOffline = Color(0xFF9E9E9E);
+
+  // Smart Quiz screen designs. Edge colors are the darker line under a button.
+  static const Color primaryEdge = Color(0xFF26337A);
+  static const Color accent = Color(0xFFFFC93C);
+  static const Color accentEdge = Color(0xFFC9970D);
+  static const Color soft = Color(0xFFEEEEF8);
+  static const Color softEdge = Color(0xFFC9C9DC);
+  static const Color ink = Color(0xFF1E1B2E);
+  static const Color border = Color(0xFFC9C9DC);
+  static const Color hint = Color(0xFF757575);
+  static const Color logoSlash = Color(0xFFF5A800);
+
+  // Answer buttons A to D use accent, mint, coral and periwinkle.
+  static const Color mint = Color(0xFF5ED3A7);
+  static const Color coral = Color(0xFFFF9E85);
+  static const Color periwinkle = Color(0xFFC6CBF5);
 }
