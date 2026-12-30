@@ -7,8 +7,14 @@ import '../core/constants/app_typography.dart';
 ThemeData buildAppTheme() {
   return ThemeData(
     useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.seed),
+    fontFamily: AppTypography.fontFamily,
     textTheme: AppTypography.textTheme,
+    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.seed).copyWith(
+      primary: AppColors.primary,
+      onPrimary: AppColors.onPrimary,
+      surface: AppColors.surface,
+      onSurface: AppColors.ink,
+    ),
     inputDecorationTheme: const InputDecorationTheme(
       border: OutlineInputBorder(),
     ),
