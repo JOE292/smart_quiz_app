@@ -1,36 +1,29 @@
-import 'package:flutter/material.dart';
-import 'login_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../shared/widget/primary_button.dart';
+import 'widget/auth_page.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Icon(Icons.quiz, size: 96),
-              const SizedBox(height: 16),
-              const Text('Smart Quiz',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 32),
-              FilledButton(
-                onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                ),
-                child: const Text('Get Started'),
-              ),
-            ],
-          ),
+    return AuthPage(
+      title: 'Smart Quiz',
+      subtitle: 'Learn, play and check what you know',
+      children: [
+        PrimaryButton(
+          label: 'Log in',
+          onPressed: () => context.push('/login'),
         ),
-      ),
+        const SizedBox(height: 16),
+        PrimaryButton(
+          label: 'Sign up',
+          tone: ButtonTone.accent,
+          onPressed: () => context.push('/signup'),
+        ),
+      ],
     );
   }
 }
