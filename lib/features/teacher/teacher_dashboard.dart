@@ -9,6 +9,12 @@ class TeacherDashboard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('My quizzes')),
       body: ListView(padding: const EdgeInsets.all(16), children: const [WelcomeHeader()]),
+      bottomNavigationBar: NavigationBar(
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.quiz), label: 'Quizzes'),
+          NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Results'),
+        ],
+      ),
     );
   }
 }
