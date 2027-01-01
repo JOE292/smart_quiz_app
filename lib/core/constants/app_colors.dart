@@ -51,4 +51,18 @@ abstract final class AppColors {
   static const Color mint = Color(0xFF5ED3A7);
   static const Color coral = Color(0xFFFF9E85);
   static const Color periwinkle = Color(0xFFC6CBF5);
+
+  // Teacher and student pages.
+  static const Color pageTint = Color(0xFFF4F4FC);
+  static const Color mutedText = Color(0xFF4F4A66);
+  static const Color headerPurple = Color(0xFF6A4EC5);
+  static const Color mintEdge = Color(0xFF3B9A79);
+  static const Color coralEdge = Color(0xFFCC6D57);
+  static const Color periwinkleEdge = Color(0xFF8E99CE);
+
+  // Pale card backgrounds.
+  static const Color cream = Color(0xFFFFF4D6);
+  static const Color paleYellow = Color(0xFFFFE8A5);
+  static const Color paleMint = Color(0xFFC8F1E1);
+  static const Color paleCoral = Color(0xFFFED6CA);
 }
