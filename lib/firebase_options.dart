@@ -53,10 +53,10 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCR1YxVk8wsVxV486j-ACbOqoYJBGtcJKM',
-    appId: '1:577274044761:android:4a18f27c4f12a8eb6a2c48',
-    messagingSenderId: '577274044761',
-    projectId: 'smart-quiz-app-7c5d5',
-    storageBucket: 'smart-quiz-app-7c5d5.firebasestorage.app',
+    apiKey: 'AIzaSyA9GmvFqDG7jADvj2OqixxJB3WOzUmrzxA',
+    appId: '1:749565941610:android:425855d8e71593fb857713',
+    messagingSenderId: '749565941610',
+    projectId: 'smart-quize-app',
+    storageBucket: 'smart-quize-app.firebasestorage.app',
   );
 }

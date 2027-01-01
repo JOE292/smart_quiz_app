@@ -1,11 +1,13 @@
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-class TeacherHomeScreen extends StatelessWidget {
+import '../auth/auth_providers.dart';
+
+class TeacherHomeScreen extends ConsumerWidget {
   const TeacherHomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('My Quizzes')),
       body: Center(
@@ -15,8 +17,8 @@ class TeacherHomeScreen extends StatelessWidget {
             const Text('Teacher home (placeholder)'),
             const SizedBox(height: 16),
             TextButton(
-              onPressed: () => context.go('/'),
-              child: const Text('Back'),
+              onPressed: () => ref.read(sessionProvider.notifier).logOut(),
+              child: const Text('Log out'),
             ),
           ],
         ),

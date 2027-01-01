@@ -1,22 +1,50 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../shared/widget/app_text_field.dart';
 import '../../shared/widget/primary_button.dart';
+import 'auth_providers.dart';
+import 'auth_repository.dart';
 import 'widget/auth_page.dart';
 
-class ResetPasswordScreen extends StatefulWidget {
+class ResetPasswordScreen extends ConsumerStatefulWidget {
   const ResetPasswordScreen({super.key});
 
   @override
-  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
+  ConsumerState<ResetPasswordScreen> createState() =>
+      _ResetPasswordScreenState();
 }
 
-class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
+class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _email = TextEditingController();
+  bool _busy = false;
 
-  void _submit() {
-    if (_formKey.currentState!.validate()) showNotConnectedYet(context);
+  @override
+  void dispose() {
+    _email.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .sendPasswordReset(_email.text.trim());
+      if (mounted) {
+        showMessage(
+          context,
+          'If this email has an account, we sent a link. Check spam too.',
+        );
+      }
+    } catch (error) {
+      if (mounted) showMessage(context, authErrorMessage(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -27,7 +55,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       children: [
         Form(
           key: _formKey,
-          child: const AppTextField(
+          child: AppTextField(
+            controller: _email,
             label: 'Email',
             hint: 'you@example.com',
             keyboardType: TextInputType.emailAddress,
@@ -35,12 +64,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        PrimaryButton(label: 'Send reset link', onPressed: _submit),
+        PrimaryButton(
+          label: _busy ? 'Sending…' : 'Send reset link',
+          onPressed: _busy ? null : _submit,
+        ),
         const SizedBox(height: 16),
         AuthLink(
           label: 'Back to log in',
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/login'),
+          onPressed: () => context.go('/login'),
         ),
       ],
     );
