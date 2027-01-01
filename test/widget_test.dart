@@ -85,8 +85,11 @@ void main() {
     await press(tester, 'Log in');
     expect(find.byType(TeacherHomeScreen), findsOneWidget);
 
-    await tester.tap(find.text('Log out'));
+    await tester.tap(find.textContaining('Profile'));
     await tester.pumpAndSettle();
+    expect(find.text('sara@test.com'), findsOneWidget);
+
+    await press(tester, 'Log out');
     expect(find.text('Smart Quiz'), findsOneWidget);
   });
 
