@@ -15,13 +15,13 @@ class WelcomeScreen extends StatelessWidget {
       children: [
         PrimaryButton(
           label: 'Log in',
-          onPressed: () => context.push('/login'),
+          onPressed: () => context.go('/login'),
         ),
         const SizedBox(height: 16),
         PrimaryButton(
           label: 'Sign up',
           tone: ButtonTone.accent,
-          onPressed: () => context.push('/signup'),
+          onPressed: () => context.go('/signup'),
         ),
       ],
     );

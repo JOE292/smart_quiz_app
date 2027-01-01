@@ -131,11 +131,9 @@ String? validatePassword(String? value) {
   return (value ?? '').length >= 6 ? null : 'Use at least 6 characters';
 }
 
-/// Temporary: remove when Firebase login is added in Phase 2.
-void showNotConnectedYet(BuildContext context) {
+/// Shows a short message at the bottom of the screen.
+void showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(
-      const SnackBar(content: Text('Accounts are not connected yet')),
-    );
+    ..showSnackBar(SnackBar(content: Text(message)));
 }
