@@ -7,6 +7,7 @@ import 'package:smart_quiz_app/features/auth/auth_repository.dart';
 import 'package:smart_quiz_app/features/student/student_home_screen.dart';
 import 'package:smart_quiz_app/features/teacher/teacher_home_screen.dart';
 import 'package:smart_quiz_app/shared/models/app_user.dart';
+import 'package:smart_quiz_app/shared/widget/app_logo.dart';
 import 'package:smart_quiz_app/shared/widget/primary_button.dart';
 
 /// Pretends to be Firebase, so the tests run without internet.
@@ -112,5 +113,13 @@ void main() {
     await press(tester, 'Create account');
 
     expect(find.byType(StudentHomeScreen), findsOneWidget);
+    expect(find.text('Scan QR to join'), findsOneWidget);
+
+    await tester.tap(find.byType(AppLogo));
+    await tester.pumpAndSettle();
+    expect(find.text('abel@test.com'), findsOneWidget);
+
+    await press(tester, 'Log out');
+    expect(find.text('Smart Quiz'), findsOneWidget);
   });
 }
